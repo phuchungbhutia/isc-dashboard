@@ -1,0 +1,57 @@
+subject,official_chapter,mapped_topics,total_questions,total_marks,coverage_score,gap_status,recommended_action
+Physics,Electrostatics,['Electrostatics'],26,36,0.22,Adequate,Review standard textbook examples and practice medium-difficulty questions.
+Physics,Current Electricity,['Current Electricity'],5,8,0.04,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Magnetic Effects of Current & Magnetism,['Magnetism'],13,18,0.11,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Electromagnetic Induction & Alternating Currents,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Electromagnetic Waves,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Optics,['Optics'],27,35,0.23,Adequate,Review standard textbook examples and practice medium-difficulty questions.
+Physics,Dual Nature of Matter and Radiation,['Modern Physics'],9,16,0.08,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Atoms and Nuclei,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Electronic Devices (Semiconductors),['Semiconductors'],1,3,0.01,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Physics,Communication Systems,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Solid State,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Solutions,['Solutions'],8,9,0.1,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Electrochemistry,['Electrochemistry'],13,13,0.16,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Chemical Kinetics,['Chemical Kinetics'],14,20,0.17,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Surface Chemistry,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,p-Block Elements,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,d- and f-Block Elements,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Coordination Compounds,['Coordination Compounds'],4,4,0.05,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Haloalkanes and Haloarenes,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,"Alcohols, Phenols and Ethers",[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,"Aldehydes, Ketones and Carboxylic Acids",['Organic Chemistry'],10,10,0.12,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Amines,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Biomolecules,['Biomolecules'],3,3,0.04,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Polymers,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Chemistry,Chemistry in Everyday Life,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Relations and Functions,['Relations & Functions'],26,42,0.28,Adequate,Review standard textbook examples and practice medium-difficulty questions.
+Mathematics,Inverse Trigonometric Functions,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Matrices,['Algebra'],18,37,0.19,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Determinants,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Continuity and Differentiability,['Calculus'],15,27,0.16,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Applications of Derivatives,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Integrals,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Applications of the Integrals,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Differential Equations,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Vector Algebra,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Three Dimensional Geometry,['Coordinate Geometry'],6,10,0.06,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Linear Programming,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Mathematics,Probability,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Reproduction in Organisms & Human Reproduction,['Reproduction'],19,45,0.18,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Sexual Reproduction in Flowering Plants,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Principles of Inheritance and Variation (Genetics),['Genetics'],23,44,0.22,Adequate,Review standard textbook examples and practice medium-difficulty questions.
+Biology,Molecular Basis of Inheritance,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Evolution,['Evolution'],6,17,0.06,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Human Health and Disease,['Human Physiology'],4,8,0.04,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Microbes in Human Welfare,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Biotechnology: Principles and Processes,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Biotechnology and its Applications,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Organisms and Populations,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Ecosystem,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Biology,Biodiversity and Conservation,[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Computer Science,Java Programming & OOP Concepts,['OOP & Java'],60,84,0.39,Adequate,Review standard textbook examples and practice medium-difficulty questions.
+Computer Science,"Data Structures (Arrays, Strings)",[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Computer Science,"Data Structures (Stacks, Queues, Linked Lists)",['Data Structures'],7,7,0.05,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Computer Science,Boolean Algebra & Logic Gates,['Boolean Algebra'],17,39,0.11,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Computer Science,Computer Networks,['Algorithms'],1,1,0.01,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.
+Computer Science,Database Management (SQL),[],0,0,0.0,Gap Identified,URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice.

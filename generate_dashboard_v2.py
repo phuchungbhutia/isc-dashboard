@@ -5,6 +5,7 @@ including topic frequency, marks distribution, and a searchable question table.
 """
 
 import os
+import sys
 import logging
 import pandas as pd
 import plotly.express as px
@@ -12,9 +13,11 @@ import plotly.graph_objects as go
 
 # --- Configuration ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_CSV = os.path.join(BASE_DIR, "output", "question_database.csv")
-OUTPUT_HTML = os.path.join(BASE_DIR, "output", "question_analytics_dashboard.html")
+INPUT_CSV = os.path.join(BASE_DIR, "data", "output", "question_database.csv")
+OUTPUT_HTML = os.path.join(BASE_DIR, "data", "output", "question_analytics_dashboard.html")
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 def load_question_data() -> pd.DataFrame:
@@ -71,35 +74,36 @@ def generate_kpi_cards(df: pd.DataFrame) -> str:
     </div>
     """
 
-def generate_plotly_charts(df: pd.DataFrame) -> str:
-    charts_html = ""
-    
+def generate_plotly_charts(df: pd.DataFrame):
+    """Return chart HTML divs as a list (never split concatenated markup on '</div>')."""
+    charts_html = []
+
     # Chart 1: Topic Frequency Treemap (Hierarchical: Subject -> Topic)
     topic_counts = df.groupby(["subject", "topic_mapping"]).size().reset_index(name="count")
     fig1 = px.treemap(
-        topic_counts, 
-        path=[px.Constant("All Subjects"), "subject", "topic_mapping"], 
+        topic_counts,
+        path=[px.Constant("All Subjects"), "subject", "topic_mapping"],
         values="count",
         title="Topic Frequency Distribution by Subject",
         color="count",
         color_continuous_scale="Blues"
     )
     fig1.update_layout(margin=dict(t=40, b=20, l=20, r=20), height=400)
-    charts_html += fig1.to_html(full_html=False, include_plotlyjs="cdn", default_width="100%")
+    charts_html.append(fig1.to_html(full_html=False, include_plotlyjs="cdn", default_width="100%"))
 
     # Chart 2: Marks Distribution Bar Chart
     marks_counts = df.groupby(["subject", "estimated_marks"]).size().reset_index(name="count")
     fig2 = px.bar(
-        marks_counts, 
-        x="subject", 
-        y="count", 
+        marks_counts,
+        x="subject",
+        y="count",
         color="estimated_marks",
         title="Question Count by Estimated Marks per Subject",
         labels={"count": "Number of Questions", "estimated_marks": "Marks", "subject": "Subject"},
         barmode="stack"
     )
     fig2.update_layout(margin=dict(t=40, b=20, l=40, r=20), height=400)
-    charts_html += fig2.to_html(full_html=False, include_plotlyjs=False, default_width="100%")
+    charts_html.append(fig2.to_html(full_html=False, include_plotlyjs=False, default_width="100%"))
 
     return charts_html
 
@@ -150,7 +154,7 @@ def generate_data_table(df: pd.DataFrame) -> str:
 
 def build_dashboard(df: pd.DataFrame) -> str:
     kpi_html = generate_kpi_cards(df)
-    charts_html = generate_plotly_charts(df)
+    charts = generate_plotly_charts(df)
     table_html = generate_data_table(df)
 
     html_template = f"""<!DOCTYPE html>
@@ -217,8 +221,7 @@ def build_dashboard(df: pd.DataFrame) -> str:
         {kpi_html}
         
         <div class="charts-grid">
-            <div class="chart-box">{charts_html.split('</div>')[0]}</div>
-            <div class="chart-box">{charts_html.split('</div>')[1]}</div>
+            {''.join(f'<div class="chart-box">{chart}</div>' for chart in charts)}
         </div>
 
         <div class="table-container">

@@ -5,6 +5,7 @@ sortable tables, and severity-based risk indicators.
 """
 
 import os
+import sys
 import json
 import logging
 from typing import Dict, Any, List
@@ -16,9 +17,11 @@ import plotly.express as px
 
 # --- Configuration ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_CSV = os.path.join(BASE_DIR, "output", "isc_catalog.csv")
-OUTPUT_HTML = os.path.join(BASE_DIR, "output", "isc_dashboard.html")
+INPUT_CSV = os.path.join(BASE_DIR, "data", "output", "isc_catalog.csv")
+OUTPUT_HTML = os.path.join(BASE_DIR, "data", "output", "isc_dashboard.html")
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 @dataclass
@@ -81,10 +84,14 @@ def generate_kpi_cards(df: pd.DataFrame) -> str:
     </div>
     """
 
-def generate_plotly_charts(df: pd.DataFrame) -> str:
-    """Generate Plotly charts and return as HTML div strings."""
-    charts_html = ""
-    
+def generate_plotly_charts(df: pd.DataFrame):
+    """Generate Plotly charts and return them as a list of HTML div strings.
+
+    (Previously the caller split one concatenated string on '</div>' and
+    indexed the pieces — brittle if Plotly markup changes. See troubleshoot.md 4.3.)
+    """
+    charts_html = []
+
     # Chart 1: Extraction Method Distribution
     method_counts = df["extraction_method"].value_counts().reset_index()
     method_counts.columns = ["Method", "Count"]
@@ -95,7 +102,7 @@ def generate_plotly_charts(df: pd.DataFrame) -> str:
         title="Extraction Method Distribution"
     )
     fig1.update_layout(margin=dict(t=40, b=20, l=20, r=20), height=350)
-    charts_html += fig1.to_html(full_html=False, include_plotlyjs="cdn", default_width="100%")
+    charts_html.append(fig1.to_html(full_html=False, include_plotlyjs="cdn", default_width="100%"))
 
     # Chart 2: Text Length by Subject
     fig2 = px.box(
@@ -104,7 +111,7 @@ def generate_plotly_charts(df: pd.DataFrame) -> str:
         labels={"text_length": "Character Count", "subject": "Subject"}
     )
     fig2.update_layout(margin=dict(t=40, b=20, l=40, r=20), height=350)
-    charts_html += fig2.to_html(full_html=False, include_plotlyjs=False, default_width="100%")
+    charts_html.append(fig2.to_html(full_html=False, include_plotlyjs=False, default_width="100%"))
 
     return charts_html
 
@@ -113,7 +120,7 @@ def generate_data_table(df: pd.DataFrame) -> str:
     df["severity"] = df.apply(determine_severity, axis=1)
     
     display_df = df[["title", "subject", "year", "document_type", "extraction_method", "page_count", "text_length", "severity"]].copy()
-    display_df.rename(columns={
+    display_df = display_df.rename(columns={
         "title": "Document Title",
         "subject": "Subject",
         "year": "Year",
@@ -121,7 +128,7 @@ def generate_data_table(df: pd.DataFrame) -> str:
         "extraction_method": "Extraction",
         "page_count": "Pages",
         "text_length": "Text Length"
-    }, inplace=True)
+    })
 
     rows_html = ""
     for _, row in display_df.iterrows():
@@ -164,7 +171,7 @@ def generate_data_table(df: pd.DataFrame) -> str:
 def build_dashboard(df: pd.DataFrame) -> str:
     """Assemble the complete standalone HTML dashboard."""
     kpi_html = generate_kpi_cards(df)
-    charts_html = generate_plotly_charts(df)
+    charts = generate_plotly_charts(df)
     table_html = generate_data_table(df)
 
     html_template = f"""<!DOCTYPE html>
@@ -229,8 +236,7 @@ def build_dashboard(df: pd.DataFrame) -> str:
         {kpi_html}
         
         <div class="charts-grid">
-            <div class="chart-box">{charts_html.split('</div>')[0]}</div>
-            <div class="chart-box">{charts_html.split('</div>')[1]}</div>
+            {''.join(f'<div class="chart-box">{chart}</div>' for chart in charts)}
         </div>
 
         <div class="table-container">

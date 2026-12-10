@@ -5,6 +5,7 @@ and identifies under-represented chapters (study gaps).
 """
 
 import os
+import sys
 import json
 import csv
 import logging
@@ -13,16 +14,23 @@ from typing import List, Dict, Any
 import pandas as pd
 
 # --- Configuration ---
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_CSV = os.path.join(BASE_DIR, "output", "question_database.csv")
-OUTPUT_JSON = os.path.join(BASE_DIR, "output", "syllabus_gap_analysis.json")
-OUTPUT_CSV = os.path.join(BASE_DIR, "output", "syllabus_gap_analysis.csv")
+# Shared pipeline layout (see download_and_process.py / troubleshoot.md 1.1)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "output")
+LOG_DIR = os.path.join(PROJECT_ROOT, "data", "logs")
+for _dir in (OUTPUT_DIR, LOG_DIR):
+    os.makedirs(_dir, exist_ok=True)
+INPUT_CSV = os.path.join(OUTPUT_DIR, "question_database.csv")
+OUTPUT_JSON = os.path.join(OUTPUT_DIR, "syllabus_gap_analysis.json")
+OUTPUT_CSV = os.path.join(OUTPUT_DIR, "syllabus_gap_analysis.csv")
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(BASE_DIR, "logs", "gap_analyzer.log")),
+        logging.FileHandler(os.path.join(LOG_DIR, "gap_analyzer.log"), encoding="utf-8"),
         logging.StreamHandler()
     ]
 )
@@ -123,7 +131,9 @@ def analyze_gaps(df: pd.DataFrame) -> List[SyllabusCoverageRecord]:
     
     for subject, chapters in OFFICIAL_SYLLABUS.items():
         subject_df = df[df["subject"] == subject]
-        max_questions_in_subject = subject_df.groupby("official_chapter").size().max()
+        sizes = subject_df.groupby("official_chapter").size()
+        # Empty subject -> max() is NaN (not 0), which poisoned every score with NaN.
+        max_questions_in_subject = int(sizes.max()) if not sizes.empty else 0
         if max_questions_in_subject == 0:
             max_questions_in_subject = 1 # Prevent division by zero
             

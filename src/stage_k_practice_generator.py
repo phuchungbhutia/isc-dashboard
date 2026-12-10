@@ -5,6 +5,7 @@ syllabus-aligned practice questions with answer outlines.
 """
 
 import os
+import sys
 import json
 import csv
 import logging
@@ -14,16 +15,23 @@ from typing import List, Dict, Any
 import pandas as pd
 
 # --- Configuration ---
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_CSV = os.path.join(BASE_DIR, "output", "question_database.csv")
-OUTPUT_JSON = os.path.join(BASE_DIR, "output", "practice_questions.json")
-OUTPUT_CSV = os.path.join(BASE_DIR, "output", "practice_questions.csv")
+# Shared pipeline layout (see download_and_process.py / troubleshoot.md 1.1)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "output")
+LOG_DIR = os.path.join(PROJECT_ROOT, "data", "logs")
+for _dir in (OUTPUT_DIR, LOG_DIR):
+    os.makedirs(_dir, exist_ok=True)
+INPUT_CSV = os.path.join(OUTPUT_DIR, "question_database.csv")
+OUTPUT_JSON = os.path.join(OUTPUT_DIR, "practice_questions.json")
+OUTPUT_CSV = os.path.join(OUTPUT_DIR, "practice_questions.csv")
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(BASE_DIR, "logs", "generator.log")),
+        logging.FileHandler(os.path.join(LOG_DIR, "generator.log"), encoding="utf-8"),
         logging.StreamHandler()
     ]
 )
@@ -165,6 +173,8 @@ def generate_practice_questions(df: pd.DataFrame) -> List[PracticeQuestion]:
     return practice_set
 
 def main():
+    # Deterministic output: same input DB -> same practice set (override with ISC_SEED)
+    random.seed(int(os.environ.get("ISC_SEED", "42")))
     logging.info("Starting Stage K: Practice Question Generation...")
     
     try:

@@ -6,6 +6,7 @@ estimate marks, and map them to broad syllabus topics.
 
 import os
 import re
+import sys
 import json
 import csv
 import logging
@@ -13,16 +14,21 @@ from dataclasses import dataclass, asdict
 from typing import List, Optional, Dict, Any
 
 # --- Configuration ---
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloads")
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
-LOG_DIR = os.path.join(BASE_DIR, "logs")
+# Shared pipeline layout (see download_and_process.py / troubleshoot.md 1.1)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOWNLOAD_DIR = os.path.join(PROJECT_ROOT, "data", "downloads")
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "output")
+LOG_DIR = os.path.join(PROJECT_ROOT, "data", "logs")
+for _dir in (DOWNLOAD_DIR, OUTPUT_DIR, LOG_DIR):
+    os.makedirs(_dir, exist_ok=True)
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(LOG_DIR, "extractor.log")),
+        logging.FileHandler(os.path.join(LOG_DIR, "extractor.log"), encoding="utf-8"),
         logging.StreamHandler()
     ]
 )

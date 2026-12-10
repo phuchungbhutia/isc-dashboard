@@ -1,35 +1,69 @@
 import os
+import sys
 import time
 import json
 import csv
 import hashlib
 import logging
 import requests
+import shutil
 import concurrent.futures
 from dataclasses import dataclass, asdict
 from typing import Dict, Any, List
 
-import pymupdf as fitz
+try:
+    import pymupdf as fitz
+except ImportError:  # PyMuPDF < 1.24 exposes the module as `fitz`
+    import fitz
 from pdf2image import convert_from_path
 import pytesseract
 
+def _resolve_tool(name, env_var, bundled_candidates):
+    """Env var -> PATH -> vendored bin/ copy -> bare name (see troubleshoot.md 2.2)."""
+    from_env = os.environ.get(env_var)
+    if from_env:
+        return from_env
+    on_path = shutil.which(name)
+    if on_path:
+        return on_path
+    for cand in bundled_candidates:
+        if os.path.exists(cand):
+            return cand
+    return name
+
 # --- Configuration ---
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloads")
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
-LOG_DIR = os.path.join(BASE_DIR, "logs")
-BIN_DIR = os.path.join(BASE_DIR, "bin")
-POPPLER_PATH = os.path.join(BIN_DIR, "poppler", "bin")
-TESSERACT_CMD = os.path.join(BIN_DIR, "tesseract", "tesseract.exe")
+# All pipeline stages agree on ONE layout rooted at the repo root:
+#   data/downloads (raw PDFs/TXTs, gitignored), data/output, data/logs, bin/ (vendored OCR tools)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOWNLOAD_DIR = os.path.join(PROJECT_ROOT, "data", "downloads")
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data", "output")
+LOG_DIR = os.path.join(PROJECT_ROOT, "data", "logs")
+BIN_DIR = os.path.join(PROJECT_ROOT, "bin")
+# pdf2image wants the *directory* containing pdftoppm (or None for PATH lookup)
+_pdftoppm = shutil.which("pdftoppm")
+_bundled_poppler = os.path.join(BIN_DIR, "poppler", "bin")
+POPPLER_PATH = (
+    os.environ.get("POPPLER_PATH")
+    or (os.path.dirname(_pdftoppm) if _pdftoppm else None)
+    or (_bundled_poppler if os.path.isdir(_bundled_poppler) else None)
+)
+TESSERACT_CMD = _resolve_tool(
+    "tesseract", "TESSERACT_CMD",
+    [os.path.join(BIN_DIR, "tesseract", "tesseract.exe"),
+     os.path.join(BIN_DIR, "tesseract", "tesseract")],
+)
 
 for d in [DOWNLOAD_DIR, OUTPUT_DIR, LOG_DIR]:
     os.makedirs(d, exist_ok=True)
 
+# Log lines contain emoji; force UTF-8 so cp1252 consoles don't raise UnicodeEncodeError
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join(LOG_DIR, "pipeline.log")),
+        logging.FileHandler(os.path.join(LOG_DIR, "pipeline.log"), encoding="utf-8"),
         logging.StreamHandler()
     ]
 )

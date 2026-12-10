@@ -11,6 +11,13 @@ data/downloads/
 data/logs/
 *.log
 
+# Legacy pre-fix stage locations (all stages now use data/ — see troubleshoot.md 1.1)
+# NOTE: root-anchored — a bare `output/` would also ignore data/output/ (tracked!).
+/output/
+src/output/
+src/downloads/
+src/logs/
+
 # Python cache
 __pycache__/
 *.py[cod]
@@ -30,3 +37,6 @@ Thumbs.db
 # Environment variables
 .env
 .env.local
+
+# Test caches
+.pytest_cache/

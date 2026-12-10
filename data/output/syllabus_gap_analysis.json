@@ -1,0 +1,610 @@
+[
+  {
+    "subject": "Physics",
+    "official_chapter": "Electrostatics",
+    "mapped_topics": [
+      "Electrostatics"
+    ],
+    "total_questions": 26,
+    "total_marks": 36,
+    "coverage_score": 0.22,
+    "gap_status": "Adequate",
+    "recommended_action": "Review standard textbook examples and practice medium-difficulty questions."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Current Electricity",
+    "mapped_topics": [
+      "Current Electricity"
+    ],
+    "total_questions": 5,
+    "total_marks": 8,
+    "coverage_score": 0.04,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Magnetic Effects of Current & Magnetism",
+    "mapped_topics": [
+      "Magnetism"
+    ],
+    "total_questions": 13,
+    "total_marks": 18,
+    "coverage_score": 0.11,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Electromagnetic Induction & Alternating Currents",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Electromagnetic Waves",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Optics",
+    "mapped_topics": [
+      "Optics"
+    ],
+    "total_questions": 27,
+    "total_marks": 35,
+    "coverage_score": 0.23,
+    "gap_status": "Adequate",
+    "recommended_action": "Review standard textbook examples and practice medium-difficulty questions."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Dual Nature of Matter and Radiation",
+    "mapped_topics": [
+      "Modern Physics"
+    ],
+    "total_questions": 9,
+    "total_marks": 16,
+    "coverage_score": 0.08,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Atoms and Nuclei",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Electronic Devices (Semiconductors)",
+    "mapped_topics": [
+      "Semiconductors"
+    ],
+    "total_questions": 1,
+    "total_marks": 3,
+    "coverage_score": 0.01,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Physics",
+    "official_chapter": "Communication Systems",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Solid State",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Solutions",
+    "mapped_topics": [
+      "Solutions"
+    ],
+    "total_questions": 8,
+    "total_marks": 9,
+    "coverage_score": 0.1,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Electrochemistry",
+    "mapped_topics": [
+      "Electrochemistry"
+    ],
+    "total_questions": 13,
+    "total_marks": 13,
+    "coverage_score": 0.16,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Chemical Kinetics",
+    "mapped_topics": [
+      "Chemical Kinetics"
+    ],
+    "total_questions": 14,
+    "total_marks": 20,
+    "coverage_score": 0.17,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Surface Chemistry",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "p-Block Elements",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "d- and f-Block Elements",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Coordination Compounds",
+    "mapped_topics": [
+      "Coordination Compounds"
+    ],
+    "total_questions": 4,
+    "total_marks": 4,
+    "coverage_score": 0.05,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Haloalkanes and Haloarenes",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Alcohols, Phenols and Ethers",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Aldehydes, Ketones and Carboxylic Acids",
+    "mapped_topics": [
+      "Organic Chemistry"
+    ],
+    "total_questions": 10,
+    "total_marks": 10,
+    "coverage_score": 0.12,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Amines",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Biomolecules",
+    "mapped_topics": [
+      "Biomolecules"
+    ],
+    "total_questions": 3,
+    "total_marks": 3,
+    "coverage_score": 0.04,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Polymers",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Chemistry",
+    "official_chapter": "Chemistry in Everyday Life",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Relations and Functions",
+    "mapped_topics": [
+      "Relations & Functions"
+    ],
+    "total_questions": 26,
+    "total_marks": 42,
+    "coverage_score": 0.28,
+    "gap_status": "Adequate",
+    "recommended_action": "Review standard textbook examples and practice medium-difficulty questions."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Inverse Trigonometric Functions",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Matrices",
+    "mapped_topics": [
+      "Algebra"
+    ],
+    "total_questions": 18,
+    "total_marks": 37,
+    "coverage_score": 0.19,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Determinants",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Continuity and Differentiability",
+    "mapped_topics": [
+      "Calculus"
+    ],
+    "total_questions": 15,
+    "total_marks": 27,
+    "coverage_score": 0.16,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Applications of Derivatives",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Integrals",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Applications of the Integrals",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Differential Equations",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Vector Algebra",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Three Dimensional Geometry",
+    "mapped_topics": [
+      "Coordinate Geometry"
+    ],
+    "total_questions": 6,
+    "total_marks": 10,
+    "coverage_score": 0.06,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Linear Programming",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Mathematics",
+    "official_chapter": "Probability",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Reproduction in Organisms & Human Reproduction",
+    "mapped_topics": [
+      "Reproduction"
+    ],
+    "total_questions": 19,
+    "total_marks": 45,
+    "coverage_score": 0.18,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Sexual Reproduction in Flowering Plants",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Principles of Inheritance and Variation (Genetics)",
+    "mapped_topics": [
+      "Genetics"
+    ],
+    "total_questions": 23,
+    "total_marks": 44,
+    "coverage_score": 0.22,
+    "gap_status": "Adequate",
+    "recommended_action": "Review standard textbook examples and practice medium-difficulty questions."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Molecular Basis of Inheritance",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Evolution",
+    "mapped_topics": [
+      "Evolution"
+    ],
+    "total_questions": 6,
+    "total_marks": 17,
+    "coverage_score": 0.06,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Human Health and Disease",
+    "mapped_topics": [
+      "Human Physiology"
+    ],
+    "total_questions": 4,
+    "total_marks": 8,
+    "coverage_score": 0.04,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Microbes in Human Welfare",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Biotechnology: Principles and Processes",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Biotechnology and its Applications",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Organisms and Populations",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Ecosystem",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Biology",
+    "official_chapter": "Biodiversity and Conservation",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Java Programming & OOP Concepts",
+    "mapped_topics": [
+      "OOP & Java"
+    ],
+    "total_questions": 60,
+    "total_marks": 84,
+    "coverage_score": 0.39,
+    "gap_status": "Adequate",
+    "recommended_action": "Review standard textbook examples and practice medium-difficulty questions."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Data Structures (Arrays, Strings)",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Data Structures (Stacks, Queues, Linked Lists)",
+    "mapped_topics": [
+      "Data Structures"
+    ],
+    "total_questions": 7,
+    "total_marks": 7,
+    "coverage_score": 0.05,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Boolean Algebra & Logic Gates",
+    "mapped_topics": [
+      "Boolean Algebra"
+    ],
+    "total_questions": 17,
+    "total_marks": 39,
+    "coverage_score": 0.11,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Computer Networks",
+    "mapped_topics": [
+      "Algorithms"
+    ],
+    "total_questions": 1,
+    "total_marks": 1,
+    "coverage_score": 0.01,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  },
+  {
+    "subject": "Computer Science",
+    "official_chapter": "Database Management (SQL)",
+    "mapped_topics": [],
+    "total_questions": 0,
+    "total_marks": 0,
+    "coverage_score": 0.0,
+    "gap_status": "Gap Identified",
+    "recommended_action": "URGENT: This chapter is under-represented. Study from official CISCE syllabus and generate targeted practice."
+  }
+]

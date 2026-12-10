@@ -1,4 +1,5 @@
 import os
+import sys
 import logging
 from datetime import datetime
 import pandas as pd
@@ -14,6 +15,8 @@ PRACTICE_CSV = os.path.join(OUTPUT_DIR, "practice_questions.csv")
 GAP_ANALYSIS_CSV = os.path.join(OUTPUT_DIR, "syllabus_gap_analysis.csv")
 OUTPUT_HTML = os.path.join(OUTPUT_DIR, "isc_comprehensive_dashboard.html")
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 def load_data():
@@ -28,9 +31,16 @@ def load_data():
             dfs[name] = None
     
     if dfs["questions"] is not None:
-        dfs["questions"]["estimated_marks"] = pd.to_numeric(dfs["questions"]["estimated_marks"], errors="coerce").fillna(1)
-        dfs["questions"]["confidence"] = pd.to_numeric(dfs["questions"]["confidence"], errors="coerce").fillna(0.0)
-        
+        # Guard by column presence: a regenerated/partial CSV must not KeyError the dashboard.
+        for col, default in (("estimated_marks", 1), ("confidence", 0.0)):
+            if col in dfs["questions"].columns:
+                dfs["questions"][col] = pd.to_numeric(dfs["questions"][col], errors="coerce").fillna(default)
+            else:
+                dfs["questions"][col] = default
+        for col, default in (("subject", "Unknown"), ("topic_mapping", "General / Unclassified"), ("question_text", "")):
+            if col not in dfs["questions"].columns:
+                dfs["questions"][col] = default
+
     return dfs
 
 def generate_html(dfs):
@@ -40,12 +50,13 @@ def generate_html(dfs):
     kpis = []
     if dfs["catalog"] is not None:
         kpis.append(("Total Documents", len(dfs["catalog"]), "📄", "primary"))
-        kpis.append(("Download Success", f"{(dfs['catalog']['download_status']=='success').mean()*100:.1f}%", "✅", "success"))
+        if "download_status" in dfs["catalog"].columns:
+            kpis.append(("Download Success", f"{(dfs['catalog']['download_status']=='success').mean()*100:.1f}%", "✅", "success"))
     if dfs["questions"] is not None:
         kpis.append(("Questions Extracted", f"{len(dfs['questions']):,}", "❓", "warning"))
         kpis.append(("Avg Confidence", f"{dfs['questions']['confidence'].mean()*100:.1f}%", "🎯", "info"))
-    if dfs["gap"] is not None:
-        kpis.append(("Syllabus Gaps", (dfs["gap"]["gap_status"]=="Gap Identified").sum(), "⚠️", "danger"))
+    if dfs["gap"] is not None and "gap_status" in dfs["gap"].columns:
+        kpis.append(("Syllabus Gaps", int((dfs["gap"]["gap_status"]=="Gap Identified").sum()), "⚠️", "danger"))
 
     kpi_html = "".join([f'<div class="kpi-card {color}"><div class="kpi-icon">{icon}</div><div class="kpi-value">{val}</div><div class="kpi-label">{label}</div></div>' for label, val, icon, color in kpis])
 
