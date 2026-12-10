@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile every script
+        run: |
+          python -m py_compile \
+            generate_dashboard.py generate_dashboard_v2.py \
+            src/download_and_process.py src/stage_j_extractor.py \
+            src/stage_k_practice_generator.py src/stage_m_gap_analyzer.py \
+            src/generate_dashboard_final.py
+
+      - name: Unit / smoke tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Regenerate derived outputs from committed data
+        run: |
+          python src/stage_m_gap_analyzer.py
+          python src/stage_k_practice_generator.py
+          python src/generate_dashboard_final.py
+          python generate_dashboard.py
+          python generate_dashboard_v2.py
+
+      - name: Verify outputs exist and landing page is clean HTML
+        run: |
+          test -s data/output/syllabus_gap_analysis.csv
+          test -s data/output/practice_questions.csv
+          test -s data/output/isc_comprehensive_dashboard.html
+          test -s data/output/isc_dashboard.html
+          test -s data/output/question_analytics_dashboard.html
+          head -c 15 index.html | grep -q '<!DOCTYPE html'
+          ! grep -q "@' | Out-File" index.html
+          grep -q 'ISC Class XII' data/output/isc_comprehensive_dashboard.html
