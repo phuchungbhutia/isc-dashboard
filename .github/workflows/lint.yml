@@ -1,0 +1,23 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile every script
+        run: |
+          python -m py_compile generate_dashboard.py generate_dashboard_v2.py src/download_and_process.py src/stage_j_extractor.py src/stage_k_practice_generator.py src/stage_m_gap_analyzer.py src/generate_dashboard_final.py
+      - name: Unit / smoke tests
+        run: python -m unittest discover -s tests -v
